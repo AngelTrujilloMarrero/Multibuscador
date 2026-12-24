@@ -224,6 +224,12 @@ detección de bloqueos.
 `.github/workflows/ci.yml` ejecuta el límite de líneas, typecheck, tests y build
 en cada push y pull request.
 
+`.github/workflows/auto-merge.yml` fusiona automáticamente los PR de Dependabot
+cuando termina correctamente CI (`workflow_run`). Comprueba el autor, la rama y el
+SHA del PR antes de activar el auto-merge o fusionarlo, sin usar
+`pull_request_target` (bloqueado por la política por defecto de GitHub en
+repositorios públicos).
+
 `.github/dependabot.yml` revisa dependencias npm y GitHub Actions cada lunes a
 las 06:00 (Europe/Madrid). Las actualizaciones npm de tipo major se ignoran para
 evitar cambios incompatibles automáticos.
